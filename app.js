@@ -189,9 +189,17 @@ const norm=s=>String(s).toLowerCase().trim().replace(/\s+/g," ");
 // ---------- Sound (synthesized, no files) ----------
 const SFX=(()=>{let ctx=null,armed=false,muted=false,popN=0;
   try{muted=localStorage.getItem("chopwhat.muted")==="1"}catch(e){}
-  const arm=()=>{armed=true};["pointerdown","keydown","touchstart"].forEach(ev=>window.addEventListener(ev,arm,{once:true,capture:true}));
-  function ac(){if(muted||!armed)return null;if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C()}
-    if(ctx.state==="suspended")ctx.resume().catch(()=>{});return ctx}
+  // iPhone: play like media so sounds still work when the ring/silent switch is on (Safari 16.4+)
+  try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+  function make(){if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C()}return ctx}
+  function wake(){const c=ctx;if(c&&c.state!=="running")c.resume().catch(()=>{})}
+  // Unlock audio inside a real tap (iOS only allows it there), with a silent blip
+  const unlock=()=>{armed=true;if(muted||(ctx&&ctx.state==="running"))return;const c=make();if(!c)return;wake();
+    try{const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)}catch(e){}};
+  ["touchend","pointerup","click","keydown"].forEach(ev=>window.addEventListener(ev,unlock,{capture:true,passive:true}));
+  // iOS suspends audio when the app goes to the background; wake it on return
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)wake()});
+  function ac(){if(muted||!armed)return null;const c=make();if(!c)return null;wake();return c}
   function tone(freq,dur,o={}){const c=ac();if(!c)return;const {type="sine",gain=.16,slide=0,delay=0}=o;const t=c.currentTime+delay;
     const osc=c.createOscillator(),g=c.createGain();osc.type=type;osc.frequency.setValueAtTime(freq,t);
     if(slide)osc.frequency.exponentialRampToValueAtTime(Math.max(40,freq*slide),t+dur);
