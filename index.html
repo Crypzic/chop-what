@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chop What?</title>
+<meta name="description" content="Tell it what you love, what you can't eat and what you'd never touch. It tells you what to eat.">
+<meta name="theme-color" content="#123d26">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍲</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<button class="mute" id="mute" type="button" aria-label="Turn sound off">🔊</button>
+<div class="food-sky" id="sky" aria-hidden="true"></div>
+
+<div class="wrap">
+  <!-- WELCOME -->
+  <section class="screen enter" id="welcome">
+    <h1 class="logo">Chop<em>What?</em></h1>
+    <p class="tag">Tell us what you love, what you can't eat, and what you'd never touch. <b>We'll handle "what should I eat?"</b></p>
+    <button class="cta" id="start">Set up my taste</button>
+    <p class="small">Takes about a minute. Only you see your answers.</p>
+  </section>
+
+  <!-- SETUP -->
+  <section class="screen" id="setup" hidden>
+    <div class="toprow"><span id="step-count"></span><button class="link" type="button" id="skip">Skip</button></div>
+    <div class="progress" id="progress"></div>
+    <div class="step" id="step"></div>
+    <div class="nav">
+      <button class="back" type="button" id="back" aria-label="Back">←</button>
+      <button class="cta" type="button" id="next">Next</button>
+    </div>
+  </section>
+
+  <!-- HOME -->
+  <section class="screen" id="home" hidden>
+    <div class="hello">
+      <div class="brand">Chop <span>What?</span></div>
+      <button class="link" type="button" id="edit">Edit my taste</button>
+    </div>
+    <h2 class="greet" id="greet">Hungry?</h2>
+    <div class="meals" id="meals"></div>
+    <button class="go" id="go">Tell me what to chop</button>
+    <div class="plate" id="plate" aria-live="polite">
+      <div class="label" id="plate-label">Tap the button</div>
+      <div class="dish"><span class="dish-em" id="dish-em">🍽️</span><div class="reel" id="reel">Your next meal shows up here</div></div>
+      <p class="why" id="why">Picks skip your allergies and the foods you hate, and lean toward what you love.</p>
+      <div class="alts" id="alts"></div>
+      <div class="plate-actions" id="plate-actions" hidden>
+        <button class="ghost" id="again">Nah, something else</button>
+        <button class="ghost" id="wild-btn">Surprise me</button>
+      </div>
+    </div>
+    <div class="wild" id="wild" hidden>
+      <p class="eyebrow">Wildcard</p>
+      <p class="title" id="wild-title"></p>
+      <p id="wild-why"></p>
+    </div>
+    <p class="foot" id="foot"></p>
+  </section>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
