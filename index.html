@@ -6,13 +6,14 @@
 <title>Chop What?</title>
 <meta name="description" content="Tell it what you love, what you can't eat and what you'd never touch. It tells you what to eat.">
 <meta name="theme-color" content="#123d26">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍲</text></svg>">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%23123d26%27/%3E%3Cpath d=%27M14 30h36a18 18 0 0 1-36 0z%27 fill=%27%23f5c22b%27/%3E%3Ccircle cx=%2727%27 cy=%2722%27 r=%275%27 fill=%27%23f4f1e4%27/%3E%3Ccircle cx=%2738%27 cy=%2719%27 r=%274%27 fill=%27%23e0412a%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<button class="mute" id="mute" type="button" aria-label="Turn sound off">🔊</button>
+<button class="mute" id="mute" type="button" aria-label="Turn sound off"><i class="fa-solid fa-volume-high" aria-hidden="true"></i></button>
 <div class="food-sky" id="sky" aria-hidden="true"></div>
 
 <div class="wrap">
@@ -30,7 +31,7 @@
     <div class="progress" id="progress"></div>
     <div class="step" id="step"></div>
     <div class="nav">
-      <button class="back" type="button" id="back" aria-label="Back">←</button>
+      <button class="back" type="button" id="back" aria-label="Back"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
       <button class="cta" type="button" id="next">Next</button>
     </div>
   </section>
@@ -46,16 +47,16 @@
     <button class="go" id="go">Tell me what to chop</button>
     <div class="plate" id="plate" aria-live="polite">
       <div class="label" id="plate-label">Tap the button</div>
-      <div class="dish"><span class="dish-em" id="dish-em">🍽️</span><div class="reel" id="reel">Your next meal shows up here</div></div>
+      <div class="dish"><span class="dish-em" id="dish-em"><i class="fa-solid fa-utensils" aria-hidden="true"></i></span><div class="reel" id="reel">Your next meal shows up here</div></div>
       <p class="why" id="why">Picks skip your allergies and the foods you hate, and lean toward what you love.</p>
       <div class="alts" id="alts"></div>
       <div class="plate-actions" id="plate-actions" hidden>
-        <button class="ghost" id="again">Nah, something else</button>
-        <button class="ghost" id="wild-btn">Surprise me</button>
+        <button class="ghost" id="again"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Nah, something else</button>
+        <button class="ghost" id="wild-btn"><i class="fa-solid fa-shuffle" aria-hidden="true"></i> Surprise me</button>
       </div>
     </div>
     <div class="wild" id="wild" hidden>
-      <p class="eyebrow">Wildcard</p>
+      <p class="eyebrow"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Wildcard</p>
       <p class="title" id="wild-title"></p>
       <p id="wild-why"></p>
     </div>

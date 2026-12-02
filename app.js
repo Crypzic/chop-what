@@ -83,24 +83,25 @@ const FOODS=[
  ["Kelewele","s",[],"plantain,ginger,spicy",2,""]
 ].map(r=>({name:r[0],m:r[1],a:r[2],k:r[3].split(","),v:r[4],p:r[5]}));
 
-const EMOJI=[["pizza","🍕"],["burger","🍔"],["sushi","🍣"],["taco","🌮"],["burrito","🌯"],["shawarma","🌯"],["ramen","🍜"],["noodle","🍜"],["indomie","🍜"],["spaghetti","🍝"],["pasta","🍝"],["mac","🧀"],["ice cream","🍦"],["doughnut","🍩"],["popcorn","🍿"],["pancake","🥞"],["toast","🍞"],["bread","🍞"],["sandwich","🥪"],["salad","🥗"],["smoothie","🥤"],["yoghurt","🥣"],["oats","🥣"],["cereal","🥣"],["fruit","🍉"],["corn","🌽"],["spicy","🌶️"],["sweet","🍬"],["seafood","🦐"],["swallow","🍲"],["beef","🥩"],["grilled fish","🐟"],["suya","🍢"],["asun","🍢"],["wing","🍗"],["chicken","🍗"],["fish","🐟"],["tilapia","🐟"],["prawn","🍤"],["steak","🥩"],["pie","🥧"],["puff","🟤"],["chin","🍪"],["egg","🍳"],["english","🍳"],["curry","🍛"],["rice","🍚"],["soup","🍲"],["porridge","🍲"],["beans","🫘"],["akara","🫘"],["moi","🫘"],["plantain","🍌"],["kelewele","🍌"],["dodo","🍌"],["boli","🍌"],["yam","🍠"],["amala","🍲"],["eba","🍲"],["fufu","🍲"],["semo","🍲"],["tuwo","🍲"],["tea","☕"]];
-function emojiFor(name){const n=name.toLowerCase();for(const [k,e] of EMOJI)if(n.includes(k))return e;return "🍽️"}
+const ICONS=[["pizza","fa-pizza-slice"],["burger","fa-burger"],["sushi","fa-fish"],["ramen","fa-bowl-food"],["noodle","fa-bowl-food"],["indomie","fa-bowl-food"],["spaghetti","fa-bowl-food"],["pasta","fa-bowl-food"],["mac","fa-cheese"],["ice cream","fa-ice-cream"],["doughnut","fa-cookie-bite"],["chin","fa-cookie-bite"],["puff","fa-cookie-bite"],["popcorn","fa-cookie"],["pancake","fa-stroopwafel"],["toast","fa-bread-slice"],["bread","fa-bread-slice"],["sandwich","fa-bread-slice"],["meat pie","fa-bread-slice"],["english","fa-bacon"],["salad","fa-carrot"],["abacha","fa-carrot"],["vegetable","fa-carrot"],["smoothie","fa-apple-whole"],["parfait","fa-apple-whole"],["fruit","fa-apple-whole"],["oats","fa-wheat-awn"],["cereal","fa-wheat-awn"],["corn","fa-wheat-awn"],["suya","fa-fire"],["asun","fa-fire"],["steak","fa-fire"],["kelewele","fa-pepper-hot"],["spicy","fa-pepper-hot"],["pepper soup","fa-pepper-hot"],["wing","fa-drumstick-bite"],["chicken","fa-drumstick-bite"],["gizdodo","fa-drumstick-bite"],["prawn","fa-shrimp"],["seafood","fa-shrimp"],["fish","fa-fish"],["tilapia","fa-fish"],["egg","fa-egg"],["moi","fa-egg"],["tea","fa-mug-hot"],["sweet","fa-candy-cane"],["rice","fa-bowl-rice"],["masa","fa-bowl-rice"],["tuwo","fa-bowl-rice"],["curry","fa-bowl-rice"],["taco","fa-burger"],["burrito","fa-bowl-rice"],["shawarma","fa-hotdog"]];
+function iconFor(name){const n=name.toLowerCase();for(const [k,c] of ICONS)if(n.includes(k))return c;return "fa-bowl-food"}
+function icon(cls){const i=document.createElement("i");i.className="fa-solid "+cls;i.setAttribute("aria-hidden","true");return i}
 
-const MEALS=[["b","Breakfast","🍳"],["l","Lunch","🍛"],["d","Dinner","🍲"],["s","Snack","🍿"]];
+const MEALS=[["b","Breakfast","fa-mug-hot"],["l","Lunch","fa-bowl-rice"],["d","Dinner","fa-utensils"],["s","Snack","fa-cookie-bite"]];
 const MEAL_KEY={b:"breakfast",l:"lunch",d:"dinner",s:null};
-const ALLERGENS=[["peanut","Peanuts","🥜"],["tree nut","Tree nuts","🌰"],["dairy","Dairy","🥛"],["egg","Eggs","🥚"],["gluten","Gluten","🌾"],["fish","Fish","🐟"],["shellfish","Shellfish","🦐"],["soy","Soy","🫛"],["sesame","Sesame","🥯"]];
-const DIETS=[["any","I eat everything","😋"],["nopork","No pork","🐷"],["nobeef","No beef","🐮"],["pescatarian","Fish, but no meat","🐟"],["vegetarian","Vegetarian","🥦"],["vegan","Vegan","🌱"]];
+const ALLERGENS=[["peanut","Peanuts",""],["tree nut","Tree nuts",""],["dairy","Dairy",""],["egg","Eggs",""],["gluten","Gluten",""],["fish","Fish",""],["shellfish","Shellfish",""],["soy","Soy",""],["sesame","Sesame",""]];
+const DIETS=[["any","I eat everything",""],["nopork","No pork",""],["nobeef","No beef",""],["pescatarian","Fish, but no meat",""],["vegetarian","Vegetarian",""],["vegan","Vegan",""]];
 const LIST_KEYS=["allergyOther","loves","hates","breakfast","lunch","dinner"];
 
 const STEPS=[
- {key:"nickname",type:"text",em:"👋",title:"First things first. What should we call you?",sub:"Just a first name or nickname."},
- {key:"allergies",type:"multi",em:"⚠️",title:"Anything you're allergic to?",sub:"We'll never suggest food with these in it.",no:true,options:ALLERGENS.map(a=>[a[0],a[1],a[2]]),custom:"Another allergy",emptyNext:"No allergies"},
- {key:"diet",type:"single",em:"🍴",title:"How do you eat?",options:DIETS},
- {key:"loves",type:"multi",em:"😍",title:"What foods do you love?",sub:"Pick as many as you like.",options:["Rice","Chicken","Plantain","Pasta","Pizza","Suya","Beans","Yam","Noodles","Fish","Beef","Shawarma","Burgers","Swallow","Spicy food","Sweet stuff","Seafood","Soups"].map(x=>[x,x,emojiFor(x)]),custom:"Something else you love"},
- {key:"hates",type:"multi",em:"🙅",title:"And what can't you stand?",sub:"These get skipped. Every time.",no:true,options:["Okra","Beans","Fish","Spicy food","Egusi","Mushrooms","Onions","Liver","Eggs","Seafood","Ewedu","Cheese","Pork","Goat"].map(x=>[x,x,""]),custom:"Something else you hate",emptyNext:"I'll eat anything"},
- {key:"breakfast",type:"multi",em:"🌅",title:"Your best breakfasts?",options:["Akara & pap","Bread & egg","Pancakes","Yam & egg","Cereal","Tea & bread","Oats","Moi moi","Indomie","Fried yam & dodo","Avocado toast","Smoothie"].map(x=>[x,x,emojiFor(x)]),custom:"Another breakfast"},
- {key:"lunch",type:"multi",em:"☀️",title:"Your best lunches?",options:["Jollof rice","Fried rice","Shawarma","Amala","Eba & egusi","Spaghetti","Burger","Rice & stew","Beans & dodo","Chicken & chips","Pizza","Noodles"].map(x=>[x,x,emojiFor(x)]),custom:"Another lunch"},
- {key:"dinner",type:"multi",em:"🌙",title:"And your best dinners?",options:["Amala & ewedu","Pounded yam & egusi","Pepper soup","Pizza","Eba & okra","Fried rice","Yam porridge","Suya","Pasta","Grilled fish","Steak","Curry"].map(x=>[x,x,emojiFor(x)]),custom:"Another dinner"},
+ {key:"nickname",type:"text",icon:"fa-hand",title:"First things first. What should we call you?",sub:"Just a first name or nickname."},
+ {key:"allergies",type:"multi",icon:"fa-triangle-exclamation",title:"Anything you're allergic to?",sub:"We'll never suggest food with these in it.",no:true,options:ALLERGENS.map(a=>[a[0],a[1],a[2]]),custom:"Another allergy",emptyNext:"No allergies"},
+ {key:"diet",type:"single",icon:"fa-utensils",title:"How do you eat?",options:DIETS},
+ {key:"loves",type:"multi",icon:"fa-heart",title:"What foods do you love?",sub:"Pick as many as you like.",options:["Rice","Chicken","Plantain","Pasta","Pizza","Suya","Beans","Yam","Noodles","Fish","Beef","Shawarma","Burgers","Swallow","Spicy food","Sweet stuff","Seafood","Soups"].map(x=>[x,x,""]),custom:"Something else you love"},
+ {key:"hates",type:"multi",icon:"fa-ban",title:"And what can't you stand?",sub:"These get skipped. Every time.",no:true,options:["Okra","Beans","Fish","Spicy food","Egusi","Mushrooms","Onions","Liver","Eggs","Seafood","Ewedu","Cheese","Pork","Goat"].map(x=>[x,x,""]),custom:"Something else you hate",emptyNext:"I'll eat anything"},
+ {key:"breakfast",type:"multi",icon:"fa-mug-hot",title:"Your best breakfasts?",options:["Akara & pap","Bread & egg","Pancakes","Yam & egg","Cereal","Tea & bread","Oats","Moi moi","Indomie","Fried yam & dodo","Avocado toast","Smoothie"].map(x=>[x,x,""]),custom:"Another breakfast"},
+ {key:"lunch",type:"multi",icon:"fa-sun",title:"Your best lunches?",options:["Jollof rice","Fried rice","Shawarma","Amala","Eba & egusi","Spaghetti","Burger","Rice & stew","Beans & dodo","Chicken & chips","Pizza","Noodles"].map(x=>[x,x,""]),custom:"Another lunch"},
+ {key:"dinner",type:"multi",icon:"fa-moon",title:"And your best dinners?",options:["Amala & ewedu","Pounded yam & egusi","Pepper soup","Pizza","Eba & okra","Fried rice","Yam porridge","Suya","Pasta","Grilled fish","Steak","Curry"].map(x=>[x,x,""]),custom:"Another dinner"},
 ];
 
 // ---------- State ----------
@@ -151,14 +152,17 @@ const SFX=(()=>{let ctx=null,armed=false,muted=false,popN=0;
     isMuted(){return muted},
     toggle(){muted=!muted;try{localStorage.setItem("chopwhat.muted",muted?"1":"0")}catch(e){}if(!muted){armed=true;this.click()}return muted}
   }})();
-function renderMute(){const b=$("mute");const m=SFX.isMuted();b.textContent=m?"🔇":"🔊";b.setAttribute("aria-label",m?"Turn sound on":"Turn sound off");b.setAttribute("aria-pressed",String(!m))}
+function renderMute(){const b=$("mute");const m=SFX.isMuted();b.replaceChildren(icon(m?"fa-volume-xmark":"fa-volume-high"));b.setAttribute("aria-label",m?"Turn sound on":"Turn sound off");b.setAttribute("aria-pressed",String(!m))}
 $("mute").addEventListener("click",()=>{SFX.toggle();renderMute()});renderMute();
 
 // ---------- Floating food ----------
-(function sky(){const s=$("sky");const foods="🍕🍔🌮🍣🍩🍗🍚🍜🥞🍌🌽🍉🥑🍳🍿🍦🥟🍤🌶️🍲🥥🍍".match(/\p{Extended_Pictographic}️?/gu);
+(function sky(){const s=$("sky");
+  const foods=["fa-pizza-slice","fa-burger","fa-bowl-rice","fa-pepper-hot","fa-egg","fa-fish","fa-drumstick-bite","fa-carrot","fa-ice-cream","fa-mug-hot","fa-cookie-bite","fa-lemon","fa-bowl-food","fa-shrimp","fa-bread-slice","fa-apple-whole","fa-cheese","fa-hotdog"];
+  const tints=["var(--plantain)","var(--stage-fg)","#5fc189","var(--pepper)"];
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;const narrow=window.innerWidth<600;const n=narrow?12:22;
-  for(let i=0;i<n;i++){const sp=el("span",null,foods[i%foods.length]);const size=narrow?18+Math.random()*16:22+Math.random()*34;
-    sp.style.fontSize=size+"px";sp.style.left=(narrow?(i%2?84+Math.random()*12:Math.random()*10):Math.random()*96)+"%";sp.style.opacity=(.45+size/90).toFixed(2);
+  for(let i=0;i<n;i++){const sp=el("span");sp.appendChild(icon(foods[i%foods.length]));const size=narrow?16+Math.random()*14:20+Math.random()*30;
+    sp.style.fontSize=size+"px";sp.style.color=tints[i%tints.length];
+    sp.style.left=(narrow?(i%2?84+Math.random()*12:Math.random()*10):Math.random()*96)+"%";sp.style.opacity=(.22+size/180).toFixed(2);
     if(reduce){sp.style.top=(Math.random()*95)+"%"}
     else{const dur=16+Math.random()*18;sp.style.animationDuration=dur+"s";sp.style.animationDelay=(-Math.random()*dur)+"s"}
     s.appendChild(sp)}})();
@@ -179,7 +183,7 @@ function renderStep(){
   const prog=$("progress");prog.textContent="";STEPS.forEach((_,i)=>prog.appendChild(el("i",{class:i<=stepIx?"done":""})));
   $("back").style.visibility=stepIx===0?"hidden":"visible";
   $("skip").hidden=step.type==="text";
-  box.appendChild(el("div",{class:"big","aria-hidden":"true"},step.em));
+  {const bg=el("div",{class:"big"});bg.appendChild(icon(step.icon));box.appendChild(bg)}
   box.appendChild(el("h2",{id:"step-title"},step.title));
   if(step.sub)box.appendChild(el("p",{class:"sub"},step.sub));
   if(step.type==="text"){
@@ -240,7 +244,7 @@ function renderHome(){
   const h=new Date().getHours();const part=h<12?"Good morning":h<17?"Good afternoon":"Good evening";
   $("greet").textContent=part+(me.nickname?", "+me.nickname:"")+". What are we chopping?";
   const c=$("meals");c.textContent="";
-  for(const [k,label,em] of MEALS){const b=el("button",{class:"meal",type:"button","aria-pressed":String(meal===k)});b.appendChild(el("span",{class:"em","aria-hidden":"true"},em));b.appendChild(document.createTextNode(label));
+  for(const [k,label,em] of MEALS){const b=el("button",{class:"meal",type:"button","aria-pressed":String(meal===k)});b.appendChild(icon(em));b.appendChild(document.createTextNode(label));
     b.addEventListener("click",()=>{meal=k;seen.clear();SFX.click();renderHome()});c.appendChild(b)}}
 
 const sing=s=>s.length>3&&s.endsWith("s")?s.slice(0,-1):s;
@@ -280,18 +284,18 @@ let spinning=false;
 function spin(){if(spinning)return;
   const {scored,skipped}=pick();const plate=$("plate");$("wild").hidden=true;plate.classList.remove("landed");
   const mealName=MEALS.find(m=>m[0]===meal)[1];
-  if(!scored.length){SFX.boop();$("plate-label").textContent="No match";$("dish-em").textContent="🤷";$("reel").textContent="Nothing fits";
+  if(!scored.length){SFX.boop();$("plate-label").textContent="No match";$("dish-em").replaceChildren(icon("fa-face-meh"));$("reel").textContent="Nothing fits";
     $("why").textContent="Every "+mealName.toLowerCase()+" on the list hits an allergy, your diet or a food you hate. Add a few favourites under Edit my taste.";$("alts").textContent="";$("plate-actions").hidden=false;return}
   const pool=scored.slice(0,Math.min(6,scored.length)),top=pool[0],alts=pool.slice(1,3);seen.add(top.f.name);
   $("plate-label").textContent="Your "+mealName.toLowerCase();
   const land=()=>{SFX.ding();plate.classList.remove("spinning");show(top);void plate.offsetWidth;plate.classList.add("landed");
     const a=$("alts");a.textContent="";if(alts.length){a.appendChild(el("b",null,"Or:"));
-      for(const x of alts){const b=el("button",{class:"alt",type:"button"},emojiFor(x.f.name)+" "+x.f.name);b.addEventListener("click",()=>{SFX.pop();show(x);seen.add(x.f.name)});a.appendChild(b)}}
+      for(const x of alts){const b=el("button",{class:"alt",type:"button"},x.f.name);b.addEventListener("click",()=>{SFX.pop();show(x);seen.add(x.f.name)});a.appendChild(b)}}
     $("plate-actions").hidden=false;spinning=false};
-  const show=x=>{$("reel").textContent=x.f.name;$("dish-em").textContent=emojiFor(x.f.name);$("why").textContent=whyLine(x,skipped)};
+  const show=x=>{$("reel").textContent=x.f.name;$("dish-em").replaceChildren(icon(iconFor(x.f.name)));$("why").textContent=whyLine(x,skipped)};
   if(matchMedia("(prefers-reduced-motion: reduce)").matches){land();return}
   spinning=true;plate.classList.add("spinning");$("why").textContent="Thinking about your belly…";$("alts").textContent="";
-  let i=0,delay=50;(function tick(){const r=scored[Math.floor(Math.random()*scored.length)].f.name;$("reel").textContent=r;$("dish-em").textContent=emojiFor(r);SFX.tick(i/22);
+  let i=0,delay=50;(function tick(){const r=scored[Math.floor(Math.random()*scored.length)].f.name;$("reel").textContent=r;$("dish-em").replaceChildren(icon(iconFor(r)));SFX.tick(i/22);
     i++;delay*=1.09;if(i<22)setTimeout(tick,delay);else land()})()}
 $("go").addEventListener("click",()=>{SFX.click();spin()});$("again").addEventListener("click",()=>{SFX.click();spin()});
 
@@ -305,7 +309,7 @@ $("wild-btn").addEventListener("click",()=>{
   $("wild").hidden=false;
   if(!pool.length){$("wild-title").textContent="Nothing new left";$("wild-why").textContent="You've seen every "+mealName+" that fits you. Spin again to start over.";seen.clear();return}
   const f=pool[Math.floor(Math.random()*pool.length)];seen.add(f.name);SFX.sparkle();
-  $("wild-title").textContent=emojiFor(f.name)+" "+f.name;
+  $("wild-title").textContent=f.name;
   $("wild-why").textContent=fresh.length?"Not on your usual list, but it fits your allergies and diet. Try something new.":"You've tried everything new for "+mealName+", so here's an old friend.";
 });
 

@@ -163,3 +163,16 @@ body:not(.on-stage) .mute{background:var(--sunk)}
   .alts .alt{font-size:.82rem;padding:4px 10px}
   .ghost{padding:7px 13px;font-size:.85rem}
 }
+
+/* Font Awesome icons */
+.food-sky span{filter:none}
+.step .big{width:58px;height:58px;border-radius:18px;background:var(--plantain);color:var(--plantain-ink);display:grid;place-items:center;font-size:1.45rem;line-height:1}
+.meal i{font-size:1.4rem;color:var(--leaf);margin-bottom:4px}
+.meal[aria-pressed="true"] i{color:var(--leaf)}
+.plate .dish-em{width:72px;height:72px;border-radius:50%;background:rgb(0 0 0/.09);display:grid;place-items:center;font-size:2rem}
+.mute{display:grid;place-items:center;color:var(--stage-fg);font-size:1rem}
+body:not(.on-stage) .mute{color:var(--fg)}
+.back{display:grid;place-items:center;font-size:1.1rem}
+.ghost i,.wild .eyebrow i{margin-right:4px}
+.wild .eyebrow i{color:var(--pepper)}
+@media (max-width:420px){.step .big{width:48px;height:48px;font-size:1.2rem;border-radius:15px}.plate .dish-em{width:56px;height:56px;font-size:1.55rem}.meal i{font-size:1.15rem;margin-bottom:2px}}
