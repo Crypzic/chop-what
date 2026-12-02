@@ -20,7 +20,13 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<button class="mute" id="mute" type="button" aria-label="Turn sound off"><i class="fa-solid fa-volume-high" aria-hidden="true"></i></button>
+<div class="topbar">
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="pcm" aria-pressed="false">Pidgin</button>
+  </div>
+  <button class="mute" id="mute" type="button" aria-label="Turn sound off"><i class="fa-solid fa-volume-high" aria-hidden="true"></i></button>
+</div>
 <div class="food-sky" id="sky" aria-hidden="true"></div>
 
 <div class="wrap">
@@ -28,14 +34,14 @@
   <section class="screen enter" id="welcome">
     <img class="app-logo" src="icons/icon.svg" alt="" width="84" height="84">
     <h1 class="logo">Chop<em>What?</em></h1>
-    <p class="tag">Tell us what you love, what you can't eat, and what you'd never touch. <b>We'll handle "what should I eat?"</b></p>
-    <button class="cta" id="start">Set up my taste</button>
-    <p class="small">Takes about a minute. Only you see your answers.</p>
+    <p class="tag" id="tag">Tell us what you love, what you can't eat, and what you'd never touch. <b>We'll handle "what should I eat?"</b></p>
+    <button class="cta" id="start" data-t="start">Set up my taste</button>
+    <p class="small" data-t="small">Takes about a minute. Only you see your answers.</p>
   </section>
 
   <!-- SETUP -->
   <section class="screen" id="setup" hidden>
-    <div class="toprow"><span id="step-count"></span><button class="link" type="button" id="skip">Skip</button></div>
+    <div class="toprow"><span id="step-count"></span><button class="link" type="button" id="skip" data-t="skip">Skip</button></div>
     <div class="progress" id="progress"></div>
     <div class="step" id="step"></div>
     <div class="nav">
@@ -48,26 +54,26 @@
   <section class="screen" id="home" hidden>
     <div class="hello">
       <div class="brand">Chop <span>What?</span></div>
-      <button class="link" type="button" id="edit">Edit my taste</button>
     </div>
     <h2 class="greet" id="greet">Hungry?</h2>
     <div class="meals" id="meals"></div>
-    <button class="go" id="go">Tell me what to chop</button>
+    <button class="go" id="go" data-t="go">Tell me what to eat</button>
     <div class="plate" id="plate" aria-live="polite">
-      <div class="label" id="plate-label">Tap the button</div>
-      <div class="dish"><span class="dish-em" id="dish-em"><i class="fa-solid fa-utensils" aria-hidden="true"></i></span><div class="reel" id="reel">Your next meal shows up here</div></div>
-      <p class="why" id="why">Picks skip your allergies and the foods you hate, and lean toward what you love.</p>
+      <div class="label" id="plate-label" data-t="tapBtn">Tap the button</div>
+      <div class="dish"><span class="dish-em" id="dish-em"><i class="fa-solid fa-utensils" aria-hidden="true"></i></span><div class="reel" id="reel" data-t="idleReel">Your next meal shows up here</div></div>
+      <p class="why" id="why" data-t="idleWhy">Picks skip your allergies and the foods you hate, and lean toward what you love.</p>
       <div class="alts" id="alts"></div>
       <div class="plate-actions" id="plate-actions" hidden>
-        <button class="ghost" id="again"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Nah, something else</button>
-        <button class="ghost" id="wild-btn"><i class="fa-solid fa-shuffle" aria-hidden="true"></i> Surprise me</button>
+        <button class="ghost" id="again"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> <span data-t="again">Nah, something else</span></button>
+        <button class="ghost" id="wild-btn"><i class="fa-solid fa-shuffle" aria-hidden="true"></i> <span data-t="surprise">Surprise me</span></button>
       </div>
     </div>
     <div class="wild" id="wild" hidden>
-      <p class="eyebrow"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Wildcard</p>
+      <p class="eyebrow"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> <span data-t="wildcard">Wildcard</span></p>
       <p class="title" id="wild-title"></p>
       <p id="wild-why"></p>
     </div>
+    <button class="edit-taste" type="button" id="edit"><i class="fa-solid fa-sliders" aria-hidden="true"></i> <span data-t="edit">Edit my taste</span></button>
     <p class="foot" id="foot"></p>
   </section>
 </div>

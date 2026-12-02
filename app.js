@@ -87,6 +87,72 @@ const ICONS=[["pizza","fa-pizza-slice"],["burger","fa-burger"],["sushi","fa-fish
 function iconFor(name){const n=name.toLowerCase();for(const [k,c] of ICONS)if(n.includes(k))return c;return "fa-bowl-food"}
 function icon(cls){const i=document.createElement("i");i.className="fa-solid "+cls;i.setAttribute("aria-hidden","true");return i}
 
+
+// ---------- Language (English / Pidgin) ----------
+const STR={
+ en:{
+  tag:'Tell us what you love, what you can\'t eat, and what you\'d never touch. <b>We\'ll handle "what should I eat?"</b>',
+  start:"Set up my taste", small:"Takes about a minute. Only you see your answers.",
+  skip:"Skip", stepCount:"Step {n} of {t}", next:"Next", finish:"Finish", back:"Back", add:"Add", namePh:"e.g. Dami",
+  s_nickname:"First things first. What should we call you?", s_nickname_sub:"Just a first name or nickname.",
+  s_allergies:"Anything you're allergic to?", s_allergies_sub:"We'll never suggest food with these in it.", s_allergies_custom:"Another allergy", s_allergies_empty:"No allergies",
+  s_diet:"How do you eat?",
+  s_loves:"What foods do you love?", s_loves_sub:"Pick as many as you like.", s_loves_custom:"Something else you love",
+  s_hates:"And what can't you stand?", s_hates_sub:"These get skipped. Every time.", s_hates_custom:"Something else you hate", s_hates_empty:"I'll eat anything",
+  s_breakfast:"Your best breakfasts?", s_breakfast_custom:"Another breakfast",
+  s_lunch:"Your best lunches?", s_lunch_custom:"Another lunch",
+  s_dinner:"And your best dinners?", s_dinner_custom:"Another dinner",
+  edit:"Edit my taste", morning:"Good morning", afternoon:"Good afternoon", evening:"Good evening", greetQ:"What are we eating?",
+  m_b:"Breakfast", m_l:"Lunch", m_d:"Dinner", m_s:"Snack",
+  go:"Tell me what to eat", tapBtn:"Tap the button", idleReel:"Your next meal shows up here",
+  idleWhy:"Picks skip your allergies and the foods you hate, and lean toward what you love.",
+  again:"Nah, something else", surprise:"Surprise me", wildcard:"Wildcard",
+  your:"Your {meal}", thinking:"Thinking about your belly…", or:"Or:",
+  r_fav:"One of your favourite {meal}s.", r_love:"You said you love {x}.",
+  skipped:"Skipped {list}.", sk_allergy:"{n} for allergies", sk_hate:"{n} you hate", sk_diet:"{n} for your diet",
+  ownList:"This came from your own list, so check it against your allergies.", different:"Something different for a change.",
+  noMatch:"No match", nothingFits:"Nothing fits",
+  noMatchWhy:"Every {meal} on the list hits an allergy, your diet or a food you hate. Add a few favourites under Edit my taste.",
+  nothingNew:"Nothing new left", nothingNewWhy:"You've seen every {meal} that fits you. Spin again to start over.",
+  freshWhy:"Not on your usual list, but it fits your allergies and diet. Try something new.", oldWhy:"You've tried everything new for {meal}, so here's an old friend.",
+  soundOn:"Turn sound on", soundOff:"Turn sound off", langLabel:"Language"
+ },
+ pcm:{
+  tag:'Tell us wetin you like, wetin you no fit chop, and wetin you no go ever touch. <b>We go handle the "wetin I go chop?" wahala.</b>',
+  start:"Oya, set my taste", small:"E no reach one minute. Na only you go see your answers.",
+  skip:"Skip", stepCount:"Step {n} for {t}", next:"Next", finish:"I don finish", back:"Go back", add:"Add am", namePh:"like Dami",
+  s_nickname:"First thing first. Wetin we go dey call you?", s_nickname_sub:"Your name, or the one wey your padi dem dey call you.",
+  s_allergies:"Any food wey dey worry your body?", s_allergies_sub:"We no go ever suggest food wey get these ones inside.", s_allergies_custom:"Another one wey dey worry you", s_allergies_empty:"Nothing dey worry me",
+  s_diet:"How you dey chop?",
+  s_loves:"Which food you like well well?", s_loves_sub:"Pick as many as you want.", s_loves_custom:"Another one wey you like",
+  s_hates:"Wetin you no fit stand?", s_hates_sub:"We go dey skip these ones. Every time.", s_hates_custom:"Another one wey you no like", s_hates_empty:"I dey chop anything",
+  s_breakfast:"Your best morning food?", s_breakfast_custom:"Another breakfast",
+  s_lunch:"Your best afternoon food?", s_lunch_custom:"Another lunch",
+  s_dinner:"And your best night food?", s_dinner_custom:"Another dinner",
+  edit:"Change my taste", morning:"Morning o", afternoon:"Afternoon o", evening:"Evening o", greetQ:"Wetin we go chop today?",
+  m_b:"Breakfast", m_l:"Lunch", m_d:"Dinner", m_s:"Small chop",
+  go:"Tell me watin I go chop", tapBtn:"Press the button", idleReel:"Your next food go show for here",
+  idleWhy:"We dey skip wetin dey worry your body and wetin you no like, and we go lean to wetin you love.",
+  again:"No be this one", surprise:"Shock me", wildcard:"Wild card",
+  your:"Your {meal}", thinking:"We dey reason your belle…", or:"Abi:",
+  r_fav:"Na one of your best {meal}.", r_love:"You talk say you like {x}.",
+  skipped:"We skip {list}.", sk_allergy:"{n} wey dey worry your body", sk_hate:"{n} wey you no like", sk_diet:"{n} wey no follow your diet",
+  ownList:"Na from your own list this one come, so check am well for your allergy.", different:"Make you try something different.",
+  noMatch:"E no get", nothingFits:"Nothing fit you",
+  noMatchWhy:"Every {meal} for the list get wahala with your allergy, your diet or food wey you no like. Add some favourite for Change my taste.",
+  nothingNew:"Nothing new remain", nothingNewWhy:"You don see every {meal} wey fit you. Spin again make we start fresh.",
+  freshWhy:"E no dey your usual list, but e fit your body and your diet. Try something new na.", oldWhy:"You don try everything new for {meal}, so na old padi be this.",
+  soundOn:"On the sound", soundOff:"Off the sound", langLabel:"Language"
+ }};
+// Chip labels that read differently in Pidgin (the stored value stays the same)
+const PCM_LABELS={"Peanuts":"Groundnut","Tree nuts":"Cashew & other nuts","Dairy":"Milk things (dairy)","Eggs":"Egg","Gluten":"Gluten (flour things)","Shellfish":"Crayfish, prawn & co","Soy":"Soya","Sesame":"Beniseed (sesame)",
+  "I eat everything":"I dey chop everything","Fish, but no meat":"Fish yes, meat no","Vegetarian":"Vegetarian (no meat)","Vegan":"Vegan (nothing from animal)",
+  "Spicy food":"Pepper-pepper food","Sweet stuff":"Sweet things","Soups":"Soup","Mushrooms":"Mushroom","Onions":"Onion","Burgers":"Burger"};
+let lang="en";try{const l=localStorage.getItem("chopwhat.lang");if(l==="pcm"||l==="en")lang=l}catch(e){}
+function t(k,v){let s=(STR[lang]&&STR[lang][k])??STR.en[k]??k;if(v)s=s.replace(/\{(\w+)\}/g,(_,x)=>v[x]??"");return s}
+const lbl=s=>lang==="pcm"&&PCM_LABELS[s]||s;
+const mealWord=k=>t("m_"+k).toLowerCase();
+
 const MEALS=[["b","Breakfast","fa-mug-hot"],["l","Lunch","fa-bowl-rice"],["d","Dinner","fa-utensils"],["s","Snack","fa-cookie-bite"]];
 const MEAL_KEY={b:"breakfast",l:"lunch",d:"dinner",s:null};
 const ALLERGENS=[["peanut","Peanuts",""],["tree nut","Tree nuts",""],["dairy","Dairy",""],["egg","Eggs",""],["gluten","Gluten",""],["fish","Fish",""],["shellfish","Shellfish",""],["soy","Soy",""],["sesame","Sesame",""]];
@@ -94,14 +160,14 @@ const DIETS=[["any","I eat everything",""],["nopork","No pork",""],["nobeef","No
 const LIST_KEYS=["allergyOther","loves","hates","breakfast","lunch","dinner"];
 
 const STEPS=[
- {key:"nickname",type:"text",icon:"fa-hand",title:"First things first. What should we call you?",sub:"Just a first name or nickname."},
- {key:"allergies",type:"multi",icon:"fa-triangle-exclamation",title:"Anything you're allergic to?",sub:"We'll never suggest food with these in it.",no:true,options:ALLERGENS.map(a=>[a[0],a[1],a[2]]),custom:"Another allergy",emptyNext:"No allergies"},
- {key:"diet",type:"single",icon:"fa-utensils",title:"How do you eat?",options:DIETS},
- {key:"loves",type:"multi",icon:"fa-heart",title:"What foods do you love?",sub:"Pick as many as you like.",options:["Rice","Chicken","Plantain","Pasta","Pizza","Suya","Beans","Yam","Noodles","Fish","Beef","Shawarma","Burgers","Swallow","Spicy food","Sweet stuff","Seafood","Soups"].map(x=>[x,x,""]),custom:"Something else you love"},
- {key:"hates",type:"multi",icon:"fa-ban",title:"And what can't you stand?",sub:"These get skipped. Every time.",no:true,options:["Okra","Beans","Fish","Spicy food","Egusi","Mushrooms","Onions","Liver","Eggs","Seafood","Ewedu","Cheese","Pork","Goat"].map(x=>[x,x,""]),custom:"Something else you hate",emptyNext:"I'll eat anything"},
- {key:"breakfast",type:"multi",icon:"fa-mug-hot",title:"Your best breakfasts?",options:["Akara & pap","Bread & egg","Pancakes","Yam & egg","Cereal","Tea & bread","Oats","Moi moi","Indomie","Fried yam & dodo","Avocado toast","Smoothie"].map(x=>[x,x,""]),custom:"Another breakfast"},
- {key:"lunch",type:"multi",icon:"fa-sun",title:"Your best lunches?",options:["Jollof rice","Fried rice","Shawarma","Amala","Eba & egusi","Spaghetti","Burger","Rice & stew","Beans & dodo","Chicken & chips","Pizza","Noodles"].map(x=>[x,x,""]),custom:"Another lunch"},
- {key:"dinner",type:"multi",icon:"fa-moon",title:"And your best dinners?",options:["Amala & ewedu","Pounded yam & egusi","Pepper soup","Pizza","Eba & okra","Fried rice","Yam porridge","Suya","Pasta","Grilled fish","Steak","Curry"].map(x=>[x,x,""]),custom:"Another dinner"},
+ {key:"nickname",type:"text",icon:"fa-hand"},
+ {key:"allergies",type:"multi",icon:"fa-triangle-exclamation",no:true,options:ALLERGENS.map(a=>[a[0],a[1],a[2]]),empty:true},
+ {key:"diet",type:"single",icon:"fa-utensils",options:DIETS},
+ {key:"loves",type:"multi",icon:"fa-heart",options:["Rice","Chicken","Plantain","Pasta","Pizza","Suya","Beans","Yam","Noodles","Fish","Beef","Shawarma","Burgers","Swallow","Spicy food","Sweet stuff","Seafood","Soups"].map(x=>[x,x,""])},
+ {key:"hates",type:"multi",icon:"fa-ban",no:true,options:["Okra","Beans","Fish","Spicy food","Egusi","Mushrooms","Onions","Liver","Eggs","Seafood","Ewedu","Cheese","Pork","Goat"].map(x=>[x,x,""]),empty:true},
+ {key:"breakfast",type:"multi",icon:"fa-mug-hot",options:["Akara & pap","Bread & egg","Pancakes","Yam & egg","Cereal","Tea & bread","Oats","Moi moi","Indomie","Fried yam & dodo","Avocado toast","Smoothie"].map(x=>[x,x,""])},
+ {key:"lunch",type:"multi",icon:"fa-sun",options:["Jollof rice","Fried rice","Shawarma","Amala","Eba & egusi","Spaghetti","Burger","Rice & stew","Beans & dodo","Chicken & chips","Pizza","Noodles"].map(x=>[x,x,""])},
+ {key:"dinner",type:"multi",icon:"fa-moon",options:["Amala & ewedu","Pounded yam & egusi","Pepper soup","Pizza","Eba & okra","Fried rice","Yam porridge","Suya","Pasta","Grilled fish","Steak","Curry"].map(x=>[x,x,""])},
 ];
 
 // ---------- State ----------
@@ -152,7 +218,7 @@ const SFX=(()=>{let ctx=null,armed=false,muted=false,popN=0;
     isMuted(){return muted},
     toggle(){muted=!muted;try{localStorage.setItem("chopwhat.muted",muted?"1":"0")}catch(e){}if(!muted){armed=true;this.click()}return muted}
   }})();
-function renderMute(){const b=$("mute");const m=SFX.isMuted();b.replaceChildren(icon(m?"fa-volume-xmark":"fa-volume-high"));b.setAttribute("aria-label",m?"Turn sound on":"Turn sound off");b.setAttribute("aria-pressed",String(!m))}
+function renderMute(){const b=$("mute");const m=SFX.isMuted();b.replaceChildren(icon(m?"fa-volume-xmark":"fa-volume-high"));b.setAttribute("aria-label",m?t("soundOn"):t("soundOff"));b.setAttribute("aria-pressed",String(!m))}
 $("mute").addEventListener("click",()=>{SFX.toggle();renderMute()});renderMute();
 
 // ---------- Floating food ----------
@@ -179,27 +245,27 @@ $("edit").addEventListener("click",()=>startSetup(0));
 function listFor(step){return step.key==="allergies"?[...draft.allergies,...draft.allergyOther]:draft[step.key]}
 function renderStep(){
   const step=STEPS[stepIx];const box=$("step");box.textContent="";
-  $("step-count").textContent="Step "+(stepIx+1)+" of "+STEPS.length;
+  $("step-count").textContent=t("stepCount",{n:stepIx+1,t:STEPS.length});
   const prog=$("progress");prog.textContent="";STEPS.forEach((_,i)=>prog.appendChild(el("i",{class:i<=stepIx?"done":""})));
   $("back").style.visibility=stepIx===0?"hidden":"visible";
   $("skip").hidden=step.type==="text";
   {const bg=el("div",{class:"big"});bg.appendChild(icon(step.icon));box.appendChild(bg)}
-  box.appendChild(el("h2",{id:"step-title"},step.title));
-  if(step.sub)box.appendChild(el("p",{class:"sub"},step.sub));
+  box.appendChild(el("h2",{id:"step-title"},t("s_"+step.key)));
+  if(STR.en["s_"+step.key+"_sub"])box.appendChild(el("p",{class:"sub"},t("s_"+step.key+"_sub")));
   if(step.type==="text"){
-    const i=el("input",{class:"name-input",type:"text",id:"f-name",maxlength:"30",placeholder:"e.g. Dami",autocomplete:"nickname","aria-labelledby":"step-title"});
+    const i=el("input",{class:"name-input",type:"text",id:"f-name",maxlength:"30",placeholder:t("namePh"),autocomplete:"nickname","aria-labelledby":"step-title"});
     i.value=draft.nickname;i.addEventListener("input",()=>{draft.nickname=i.value;updateNext()});
     i.addEventListener("keydown",e=>{if(e.key==="Enter"&&i.value.trim()){SFX.click();next()}});
     box.appendChild(i);setTimeout(()=>i.focus(),50)}
   else if(step.type==="single"){
     const opts=el("div",{class:"opts",role:"radiogroup","aria-labelledby":"step-title"});
     for(const [v,label,em] of step.options){const l=el("label",{class:"opt"});const i=el("input",{type:"radio",name:"diet",id:"diet-"+v,value:v});i.checked=draft.diet===v;
-      i.addEventListener("change",()=>{draft.diet=v;SFX.pop();updateNext()});l.appendChild(i);if(em)l.appendChild(el("span",{class:"em"},em));l.appendChild(document.createTextNode(label));opts.appendChild(l)}
+      i.addEventListener("change",()=>{draft.diet=v;SFX.pop();updateNext()});l.appendChild(i);l.appendChild(document.createTextNode(lbl(label)));opts.appendChild(l)}
     box.appendChild(opts)}
   else{
     const opts=el("div",{class:"opts",id:"opts","aria-labelledby":"step-title"});box.appendChild(opts);
-    const addRow=el("div",{class:"add"});const ai=el("input",{type:"text",id:"f-add-"+step.key,placeholder:step.custom+"…",maxlength:"40","aria-label":step.custom});
-    const ab=el("button",{type:"button"},"Add");addRow.appendChild(ai);addRow.appendChild(ab);box.appendChild(addRow);
+    const addRow=el("div",{class:"add"});const ai=el("input",{type:"text",id:"f-add-"+step.key,placeholder:t("s_"+step.key+"_custom")+"…",maxlength:"40","aria-label":t("s_"+step.key+"_custom")});
+    const ab=el("button",{type:"button"},t("add"));addRow.appendChild(ai);addRow.appendChild(ab);box.appendChild(addRow);
     const add=()=>{const v=ai.value.trim();if(!v)return;
       if(step.key==="allergies"){const known=ALLERGENS.find(a=>norm(a[1])===norm(v)||norm(a[0])===norm(v));if(known){if(!draft.allergies.includes(known[0]))draft.allergies.push(known[0])}else if(!draft.allergyOther.some(x=>norm(x)===norm(v)))draft.allergyOther.push(v)}
       else if(!draft[step.key].some(x=>norm(x)===norm(v)))draft[step.key].push(v);
@@ -220,15 +286,15 @@ function renderStep(){
           if(step.key==="allergies"){if(isExtra){draft.allergyOther=draft.allergyOther.filter(x=>x!==v);drawOpts()}else{draft.allergies=i.checked?[...draft.allergies,v]:draft.allergies.filter(x=>x!==v)}}
           else{draft[step.key]=i.checked?[...draft[step.key],v]:draft[step.key].filter(x=>norm(x)!==norm(v));if(isExtra&&!i.checked)drawOpts()}
           updateNext()});
-        l.appendChild(i);if(em)l.appendChild(el("span",{class:"em"},em));l.appendChild(document.createTextNode(label));opts.appendChild(l)});
+        l.appendChild(i);l.appendChild(document.createTextNode(isExtra?label:lbl(label)));opts.appendChild(l)});
       updateNext()}
     drawOpts()}
   box.classList.remove("enter");void box.offsetWidth;box.classList.add("enter");
   updateNext()}
 function updateNext(){const step=STEPS[stepIx];const b=$("next");const last=stepIx===STEPS.length-1;
-  if(step.type==="text"){b.disabled=!draft.nickname.trim();b.textContent="Next"}
-  else if(step.type==="multi"&&!listFor(step).length&&step.emptyNext){b.disabled=false;b.textContent=step.emptyNext}
-  else{b.disabled=false;b.textContent=last?"Finish":"Next"}}
+  if(step.type==="text"){b.disabled=!draft.nickname.trim();b.textContent=t("next")}
+  else if(step.type==="multi"&&!listFor(step).length&&step.empty){b.disabled=false;b.textContent=t("s_"+step.key+"_empty")}
+  else{b.disabled=false;b.textContent=last?t("finish"):t("next")}}
 function next(){if(stepIx<STEPS.length-1){stepIx++;renderStep()}else finish()}
 $("next").addEventListener("click",()=>{SFX.click();next()});
 $("skip").addEventListener("click",()=>{SFX.click();next()});
@@ -241,10 +307,10 @@ function finish(){
 
 // ---------- Home ----------
 function renderHome(){
-  const h=new Date().getHours();const part=h<12?"Good morning":h<17?"Good afternoon":"Good evening";
-  $("greet").textContent=part+(me.nickname?", "+me.nickname:"")+". What are we chopping?";
+  const h=new Date().getHours();const part=t(h<12?"morning":h<17?"afternoon":"evening");
+  $("greet").textContent=part+(me.nickname?", "+me.nickname:"")+". "+t("greetQ");
   const c=$("meals");c.textContent="";
-  for(const [k,label,em] of MEALS){const b=el("button",{class:"meal",type:"button","aria-pressed":String(meal===k)});b.appendChild(icon(em));b.appendChild(document.createTextNode(label));
+  for(const [k,,em] of MEALS){const b=el("button",{class:"meal",type:"button","aria-pressed":String(meal===k)});b.appendChild(icon(em));b.appendChild(document.createTextNode(t("m_"+k)));
     b.addEventListener("click",()=>{meal=k;seen.clear();SFX.click();renderHome()});c.appendChild(b)}}
 
 const sing=s=>s.length>3&&s.endsWith("s")?s.slice(0,-1):s;
@@ -269,49 +335,67 @@ function pick(){
     list.push({name:f.trim().replace(/^./,c=>c.toUpperCase()),m:meal,a:[],k:n.split(/[ ,&]+/).filter(Boolean),v:1,p:"",custom:true})}
   const skipped={allergy:0,hate:0,diet:0},scored=[];
   for(const f of list){const b=blockedBy(me,f);if(b){skipped[b]++;continue}
-    let score=Math.random()*3,reason="";
-    if(mk&&me[mk].some(t=>termHits(t,f))){score+=5;reason="One of your favourite "+MEALS.find(m=>m[0]===meal)[1].toLowerCase()+"s."}
-    else{const t=me.loves.find(t=>termHits(t,f));if(t){score+=3;reason="You said you love "+t.toLowerCase()+"."}}
+    let score=Math.random()*3,reason=null;
+    if(mk&&me[mk].some(t=>termHits(t,f))){score+=5;reason={k:"r_fav"}}
+    else{const t=me.loves.find(t=>termHits(t,f));if(t){score+=3;reason={k:"r_love",x:t.toLowerCase()}}}
     if(seen.has(f.name))score-=8;scored.push({f,score,reason})}
   scored.sort((a,b)=>b.score-a.score);return {scored,skipped}}
-function whyLine(top,skipped){const parts=[];if(top.reason)parts.push(top.reason);
-  const sk=[];if(skipped.allergy)sk.push(skipped.allergy+" for allergies");if(skipped.hate)sk.push(skipped.hate+" you hate");if(skipped.diet)sk.push(skipped.diet+" for your diet");
-  if(sk.length)parts.push("Skipped "+sk.join(", ")+".");
-  if(top.f.custom&&(me.allergies.length||me.allergyOther.length))parts.push("This came from your own list, so check it against your allergies.");
-  if(!parts.length)parts.push("Something different for a change.");return parts.join(" ")}
+function whyLine(top,skipped){const parts=[];if(top.reason)parts.push(t(top.reason.k,{meal:mealWord(meal),x:top.reason.x}));
+  const sk=[];if(skipped.allergy)sk.push(t("sk_allergy",{n:skipped.allergy}));if(skipped.hate)sk.push(t("sk_hate",{n:skipped.hate}));if(skipped.diet)sk.push(t("sk_diet",{n:skipped.diet}));
+  if(sk.length)parts.push(t("skipped",{list:sk.join(", ")}));
+  if(top.f.custom&&(me.allergies.length||me.allergyOther.length))parts.push(t("ownList"));
+  if(!parts.length)parts.push(t("different"));return parts.join(" ")}
 
-let spinning=false;
+let spinning=false,plateState=null,wildState=null;
+function renderPlate(){const s=plateState;if(!s)return;
+  if(s.none){$("plate-label").textContent=t("noMatch");$("reel").textContent=t("nothingFits");$("why").textContent=t("noMatchWhy",{meal:mealWord(s.meal)});return}
+  $("plate-label").textContent=t("your",{meal:mealWord(s.meal)});if(s.x)$("why").textContent=whyLine(s.x,s.skipped);const o=$("alts").querySelector("b");if(o)o.textContent=t("or")}
+function renderWild(){const w=wildState;if(!w)return;
+  if(w.none){$("wild-title").textContent=t("nothingNew");$("wild-why").textContent=t("nothingNewWhy",{meal:mealWord(w.meal)});return}
+  $("wild-title").textContent=w.name;$("wild-why").textContent=w.fresh?t("freshWhy"):t("oldWhy",{meal:mealWord(w.meal)})}
 function spin(){if(spinning)return;
-  const {scored,skipped}=pick();const plate=$("plate");$("wild").hidden=true;plate.classList.remove("landed");
-  const mealName=MEALS.find(m=>m[0]===meal)[1];
-  if(!scored.length){SFX.boop();$("plate-label").textContent="No match";$("dish-em").replaceChildren(icon("fa-face-meh"));$("reel").textContent="Nothing fits";
-    $("why").textContent="Every "+mealName.toLowerCase()+" on the list hits an allergy, your diet or a food you hate. Add a few favourites under Edit my taste.";$("alts").textContent="";$("plate-actions").hidden=false;return}
+  const {scored,skipped}=pick();const plate=$("plate");$("wild").hidden=true;wildState=null;plate.classList.remove("landed");
+    if(!scored.length){SFX.boop();$("dish-em").replaceChildren(icon("fa-face-meh"));plateState={none:true,meal};renderPlate();$("alts").textContent="";$("plate-actions").hidden=false;return}
   const pool=scored.slice(0,Math.min(6,scored.length)),top=pool[0],alts=pool.slice(1,3);seen.add(top.f.name);
-  $("plate-label").textContent="Your "+mealName.toLowerCase();
+  plateState={meal,skipped,x:null};$("plate-label").textContent=t("your",{meal:mealWord(meal)});
   const land=()=>{SFX.ding();plate.classList.remove("spinning");show(top);void plate.offsetWidth;plate.classList.add("landed");
-    const a=$("alts");a.textContent="";if(alts.length){a.appendChild(el("b",null,"Or:"));
+    const a=$("alts");a.textContent="";if(alts.length){a.appendChild(el("b",null,t("or")));
       for(const x of alts){const b=el("button",{class:"alt",type:"button"},x.f.name);b.addEventListener("click",()=>{SFX.pop();show(x);seen.add(x.f.name)});a.appendChild(b)}}
     $("plate-actions").hidden=false;spinning=false};
-  const show=x=>{$("reel").textContent=x.f.name;$("dish-em").replaceChildren(icon(iconFor(x.f.name)));$("why").textContent=whyLine(x,skipped)};
+  const show=x=>{$("reel").textContent=x.f.name;$("dish-em").replaceChildren(icon(iconFor(x.f.name)));plateState={meal,skipped,x};$("why").textContent=whyLine(x,skipped)};
   if(matchMedia("(prefers-reduced-motion: reduce)").matches){land();return}
-  spinning=true;plate.classList.add("spinning");$("why").textContent="Thinking about your belly…";$("alts").textContent="";
+  spinning=true;plate.classList.add("spinning");$("why").textContent=t("thinking");$("alts").textContent="";
   let i=0,delay=50;(function tick(){const r=scored[Math.floor(Math.random()*scored.length)].f.name;$("reel").textContent=r;$("dish-em").replaceChildren(icon(iconFor(r)));SFX.tick(i/22);
     i++;delay*=1.09;if(i<22)setTimeout(tick,delay);else land()})()}
 $("go").addEventListener("click",()=>{SFX.click();spin()});$("again").addEventListener("click",()=>{SFX.click();spin()});
 
 $("wild-btn").addEventListener("click",()=>{
   // Something safe for you, but outside your usual favourites.
-  const mk=MEAL_KEY[meal];const mealName=MEALS.find(m=>m[0]===meal)[1].toLowerCase();
+  const mk=MEAL_KEY[meal];
   const usual=[...me.loves,...(mk?me[mk]:[])];
   const ok=FOODS.filter(f=>f.m.includes(meal)&&!blockedBy(me,f)&&!seen.has(f.name));
   const fresh=ok.filter(f=>!usual.some(t=>termHits(t,f)));
   const pool=fresh.length?fresh:ok;
   $("wild").hidden=false;
-  if(!pool.length){$("wild-title").textContent="Nothing new left";$("wild-why").textContent="You've seen every "+mealName+" that fits you. Spin again to start over.";seen.clear();return}
+  if(!pool.length){wildState={none:true,meal};renderWild();seen.clear();return}
   const f=pool[Math.floor(Math.random()*pool.length)];seen.add(f.name);SFX.sparkle();
-  $("wild-title").textContent=f.name;
-  $("wild-why").textContent=fresh.length?"Not on your usual list, but it fits your allergies and diet. Try something new.":"You've tried everything new for "+mealName+", so here's an old friend.";
+  wildState={meal,name:f.name,fresh:fresh.length>0};renderWild();
 });
+
+// ---------- Apply language ----------
+function applyLang(){document.documentElement.lang=lang==="pcm"?"pcm":"en";
+  document.querySelectorAll("[data-t]").forEach(n=>{n.textContent=t(n.dataset.t)});
+  $("tag").innerHTML=t("tag"); // our own constant string
+  $("back").setAttribute("aria-label",t("back"));
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
+  renderMute();
+  if(!$("setup").hidden)renderStepText();
+  if(!$("home").hidden){renderHome();renderPlate();renderWild()}}
+function renderStepText(){ // keep typed text and focus; just re-render the step
+  const keep=document.activeElement&&document.activeElement.id;renderStep();if(keep&&$(keep)&&keep!=="f-name")$(keep).focus()}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{if(lang===b.dataset.lang)return;lang=b.dataset.lang;
+  try{localStorage.setItem("chopwhat.lang",lang)}catch(e){}SFX.pop();applyLang()}));
+applyLang();
 
 // ---------- Boot ----------
 try{const saved=store("chopwhat.me");if(saved)me=clean(JSON.parse(saved))}catch(e){}
