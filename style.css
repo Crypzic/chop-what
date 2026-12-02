@@ -176,3 +176,9 @@ body:not(.on-stage) .mute{color:var(--fg)}
 .ghost i,.wild .eyebrow i{margin-right:4px}
 .wild .eyebrow i{color:var(--pepper)}
 @media (max-width:420px){.step .big{width:48px;height:48px;font-size:1.2rem;border-radius:15px}.plate .dish-em{width:56px;height:56px;font-size:1.55rem}.meal i{font-size:1.15rem;margin-bottom:2px}}
+
+/* App logo on the welcome screen */
+.app-logo{width:84px;height:84px;border-radius:22px;box-shadow:0 10px 30px rgb(0 0 0/.35),0 0 0 1px rgb(255 255 255/.08);animation:logoIn .6s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes logoIn{from{opacity:0;transform:scale(.6) rotate(-8deg)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.app-logo{animation:none}}
+@media (max-width:420px){.app-logo{width:68px;height:68px;border-radius:18px}}
